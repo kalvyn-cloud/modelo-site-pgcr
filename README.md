@@ -13,7 +13,7 @@ Para ver as páginas, baixe a pasta e abra o `index.html` no navegador.
 
 ## Como usar com o ChatGPT
 
-O ChatGPT não guarda o modelo de uma conversa para outra. Ele precisa ler estes arquivos a cada trabalho. Há três caminhos, do mais estável para o mais simples.
+O ChatGPT não guarda o modelo de uma conversa para outra. Ele precisa ler estes arquivos a cada trabalho. Há dois caminhos.
 
 ### 1. Projeto do ChatGPT com os arquivos
 
@@ -28,14 +28,6 @@ Quando o modelo mudar aqui, troque os arquivos anexados no projeto.
 ### 2. Conector do GitHub
 
 Conecte o GitHub ao ChatGPT e autorize este repositório. O conector só lê os arquivos. Depois, peça na conversa: "Leia GUIA.md, AGENTS.md e modelo/index.html do repositório kalvyn-cloud/modelo-site-pgcr e crie uma página para [assunto]". O passo a passo oficial está em [Connecting GitHub to ChatGPT](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt).
-
-### 3. Links diretos
-
-Como o repositório é público, dá para colar os links dos arquivos na conversa. Esse caminho depende de o ChatGPT conseguir abrir links naquele momento.
-
-- https://raw.githubusercontent.com/kalvyn-cloud/modelo-site-pgcr/main/GUIA.md
-- https://raw.githubusercontent.com/kalvyn-cloud/modelo-site-pgcr/main/AGENTS.md
-- https://raw.githubusercontent.com/kalvyn-cloud/modelo-site-pgcr/main/modelo/index.html
 
 ## O que fica fora
 
