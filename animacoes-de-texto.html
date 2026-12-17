@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PGCR | Animações de texto</title>
+<style>
+body{margin:0;font:18px/1.5 system-ui;background:#061a3a;color:#fff}
+section,header{padding:6vh max(6vw,24px)}
+section{min-height:50vh;display:grid;align-content:center}
+section:nth-of-type(even){background:#eef3fa;color:#0b2a55}
+h1,h2{font-size:clamp(28px,5vw,64px);line-height:1.14;letter-spacing:-.025em;margin:20px 0}
+a{color:inherit}button{background:none;border:1px solid;color:inherit;border-radius:24px;padding:12px 20px;font:inherit;cursor:pointer;margin:4px}button.on{background:#b7c8de;color:#061a3a}
+
+.pg-ink{background:linear-gradient(#b9d7ff,#b9d7ff) left 88% / 100% .38em no-repeat;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pg-rotor{display:none}
+.pg-code{position:relative;white-space:nowrap}
+.pg-code b{font:inherit;position:absolute;inset:0;text-align:center;color:#b7c8de}
+.pg-unit{display:inline-block;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+ .js .pg-ink{background-size:0 .38em;transition:background-size .85s cubic-bezier(.2,.75,.2,1) .18s}
+ .js .pg-ink.pg-on{background-size:100% .38em}
+ .js .pg-static{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .js .pg-rotor{display:inline-block;overflow:hidden;height:1.4em;line-height:1.4;vertical-align:middle;font-size:1.16em}
+ .pg-rotor i{display:block;font-style:normal;transition:transform .55s cubic-bezier(.2,.82,.26,1)}
+ .pg-rotor i span{display:block;height:1.4em}
+ .pg-rotor[data-step="1"] i{transform:translateY(-1.4em)}
+ .pg-rotor[data-step="2"] i{transform:translateY(-2.8em)}
+ .pg-focus.pg-on .pg-unit>span{display:inline-block;animation:pgSharp .78s ease-out var(--lag) backwards}
+ @keyframes pgSharp{from{opacity:0;filter:blur(10px);transform:translateY(.14em)}to{opacity:1;filter:none;transform:none}}
+}
+</style>
+<body><header><h1>Animações de texto do PGCR</h1>Selecione uma etapa ou role a página para ver os efeitos. Cada link abre a referência original no AI CSS Animations.</header>
+<section id="story"><a href="https://www.aicssanimations.com/directory/Text-Animations/word-rotate">Rotating Words</a><h2><span class="pg-static">Compreender, prevenir, proteger</span><span class="pg-rotor" aria-hidden="true"><i><span>Compreender</span><span>Prevenir</span><span>Proteger</span></i></span></h2><div><button data-slide class="on">Compreender</button><button data-slide>Prevenir</button><button data-slide>Proteger</button></div></section>
+<section><a href="https://www.aicssanimations.com/directory/Text-Animations/highlight-sweep">Highlighter Sweep</a><h2>Prevenção inclui o <span class="pg-ink">ensino de habilidades</span></h2></section>
+<section><a href="https://www.aicssanimations.com/directory/Text-Animations/decrypt-text">Decrypt Text</a><h2>O que caracteriza o <span class="pg-code">PGCR</span></h2></section>
+<section><a href="https://www.aicssanimations.com/directory/Text-Animations/letter-by-letter-blur-in">Letter by Letter Blur In</a><h2 class="h2 pg-focus" id="albumTitle">Momentos do PGCR</h2><a href="">Rever os efeitos</a></section>
+<script>
+document.documentElement.classList.add('js');
+const controls=[...document.querySelectorAll('[data-slide]')];
+controls.forEach(btn=>btn.onclick=()=>controls.forEach(b=>b.classList.toggle('on',b===btn)));
+(()=>{
+ const rotor=document.querySelector('.pg-rotor');
+ const sequence=document.getElementById('story');
+ if(rotor && sequence){
+   const steps=[...sequence.querySelectorAll('[data-slide]')];
+   function sync(){
+     const key=String(Math.max(0,steps.findIndex(s=>s.classList.contains('on'))));
+     if(rotor.dataset.step!==key)rotor.dataset.step=key;
+   }
+   const watch=new MutationObserver(sync);
+   steps.forEach(s=>watch.observe(s,{attributes:true,attributeFilter:['class']}));
+   sync();
+ }
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ if(motion.matches||!('IntersectionObserver' in window))return;
+ function resolveCode(node){
+   const original=node.textContent;
+   const base=document.createElement('span'),mask=document.createElement('b');
+   base.textContent=original;base.style.opacity='0';
+   mask.setAttribute('aria-hidden','true');node.replaceChildren(base,mask);
+   const letters='PGCR0235789';
+   let frame=0;
+   function tick(){
+     if(motion.matches||frame>=14){node.textContent=original;return}
+     mask.textContent=Array.from(original,(c,i)=>i<Math.floor(frame/3)?c:letters[Math.floor(Math.random()*letters.length)]).join('');
+     frame++;setTimeout(tick,45);
+   }
+   tick();
+ }
+ function focusText(node){
+   const text=node.textContent.trim();
+   node.setAttribute('aria-label',text);node.replaceChildren();
+   let n=0;
+   for(const word of text.split(' ')){
+     const unit=document.createElement('span');
+     unit.className='pg-unit';unit.setAttribute('aria-hidden','true');
+     if(n)node.append(' ');
+     for(const letter of word){
+       const span=document.createElement('span');
+       span.textContent=letter;span.style.setProperty('--lag',n++*25+'ms');unit.append(span);
+     }
+     node.append(unit);
+   }
+ }
+ const io=new IntersectionObserver(entries=>{
+   for(const e of entries){
+     if(!e.isIntersecting)continue;
+     const node=e.target;
+     io.unobserve(node);
+     if(node.classList.contains('pg-focus'))focusText(node);
+     if(node.classList.contains('pg-code'))resolveCode(node);
+     node.classList.add('pg-on');
+   }
+ },{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.pg-ink,.pg-code,.pg-focus').forEach(el=>io.observe(el));
+})();
+</script></body></html>
